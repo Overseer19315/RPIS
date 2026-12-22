@@ -1,0 +1,1114 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>DIVI-64 | RPIS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- CABECERA PRINCIPAL -->
+    <header class="main-header">
+        <a href="#" class="brand" data-view="application-view">
+            <span class="brand-logo">DIVI-64</span>
+        </a>
+
+        <nav class="main-navigation">
+            <button data-view="application-view">Solicitud de ingreso</button>
+            <button data-view="process-view">Proceso de incorporación</button>
+            <button data-view="staff-login-view">Acceso del personal</button>
+        </nav>
+
+        <div class="header-account" id="header-account">
+            <span id="header-user">Acceso público</span>
+            <button id="logout-button" hidden>Cerrar sesión</button>
+        </div>
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- ================================================== -->
+        <!-- SOLICITUD DE INGRESO -->
+        <!-- ================================================== -->
+
+        <section id="application-view" class="view active">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">DIVISIÓN DE PERSONAL</span>
+                    <h1>DIVI-64</h1>
+                    <p>Sistema de Reclutamiento e Integración de Personal</p>
+                </div>
+            </div>
+
+            <div class="content-container">
+
+                <div class="page-introduction">
+                    <span class="section-label">INCORPORACIÓN</span>
+                    <h2>Solicitud de ingreso</h2>
+                    <p>
+                        Completa las tres fases de evaluación para presentar
+                        tu candidatura a DIVI-64.
+                    </p>
+                </div>
+
+                <div class="information-panel">
+                    <h3>Información para el aspirante</h3>
+                    <p>
+                        La evaluación está compuesta por razonamiento escrito,
+                        conocimientos generales y situaciones prácticas.
+                        Una vez enviada, un instructor revisará tu solicitud.
+                    </p>
+                </div>
+
+                <form id="application-form">
+
+                    <div class="application-block">
+                        <div class="block-heading">
+                            <span>01</span>
+                            <div>
+                                <h3>Datos personales</h3>
+                                <p>Identificación del aspirante.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <label>
+                                Nombre
+                                <input type="text" name="firstName"
+                                    maxlength="50" required>
+                            </label>
+
+                            <label>
+                                Apellidos
+                                <input type="text" name="lastName"
+                                    maxlength="80" required>
+                            </label>
+
+                            <label class="full-width">
+                                ¿Por qué deseas incorporarte a DIVI-64?
+                                <textarea name="motivation" rows="4"
+                                    required></textarea>
+                            </label>
+                        </div>
+                    </div>
+
+
+                    <!-- FASE I -->
+
+                    <div class="application-block">
+                        <div class="block-heading">
+                            <span>02</span>
+                            <div>
+                                <h3>Fase I — Razonamiento escrito</h3>
+                                <p>5 preguntas · 5 puntos cada una · 25 puntos.</p>
+                            </div>
+                        </div>
+
+                        <div class="question-list">
+
+                            <label class="question">
+                                <strong>1. ¿Por qué consideras que DIVI-64 debería seleccionarte a ti y no a otro candidato? Explica qué puedes aportar a la organización.</strong>
+                                <textarea name="written1" rows="5" required></textarea>
+                            </label>
+
+                            <label class="question">
+                                <strong>2. ¿Qué significa para ti formar parte de una organización con una estructura jerárquica? Explica qué responsabilidades implica.</strong>
+                                <textarea name="written2" rows="5" required></textarea>
+                            </label>
+
+                            <label class="question">
+                                <strong>3. ¿Por qué consideras que la disciplina, la responsabilidad y la constancia son importantes para el funcionamiento de una organización?</strong>
+                                <textarea name="written3" rows="5" required></textarea>
+                            </label>
+
+                            <label class="question">
+                                <strong>4. ¿Cómo actuarías si recibieras una instrucción que no comprendes o consideras que contiene un error? Razona tu respuesta.</strong>
+                                <textarea name="written4" rows="5" required></textarea>
+                            </label>
+
+                            <label class="question">
+                                <strong>5. ¿Qué esperas conseguir durante tu trayectoria en DIVI-64 y qué estarías dispuesto a aportar para conseguirlo?</strong>
+                                <textarea name="written5" rows="5" required></textarea>
+                            </label>
+
+                        </div>
+                    </div>
+
+
+                    <!-- FASE II -->
+
+                    <div class="application-block">
+                        <div class="block-heading">
+                            <span>03</span>
+                            <div>
+                                <h3>Fase II — Prueba de conocimientos</h3>
+                                <p>15 preguntas · +1 correcta · −0,5 incorrecta.</p>
+                            </div>
+                        </div>
+
+                        <div id="test-questions" class="question-list">
+
+                            <div class="question">
+                                <strong>1. ¿Qué representa una cadena de mando?</strong>
+                                <label><input type="radio" name="q1" value="a" required> Una estructura que establece niveles de autoridad y comunicación.</label>
+                                <label><input type="radio" name="q1" value="b"> Una lista de miembros sin jerarquía.</label>
+                                <label><input type="radio" name="q1" value="c"> Un sistema de comunicación informal.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>2. ¿Qué debes hacer al recibir una instrucción que no comprendes?</strong>
+                                <label><input type="radio" name="q2" value="a" required> Ignorarla.</label>
+                                <label><input type="radio" name="q2" value="b"> Solicitar una aclaración.</label>
+                                <label><input type="radio" name="q2" value="c"> Modificarla por cuenta propia.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>3. ¿Qué debe contener un informe oficial?</strong>
+                                <label><input type="radio" name="q3" value="a" required> Opiniones sin verificar.</label>
+                                <label><input type="radio" name="q3" value="b"> Información clara, precisa y verificable.</label>
+                                <label><input type="radio" name="q3" value="c"> Únicamente el nombre del autor.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>4. ¿Qué significa confidencialidad?</strong>
+                                <label><input type="radio" name="q4" value="a" required> Compartir toda la información.</label>
+                                <label><input type="radio" name="q4" value="b"> Evitar registrar información.</label>
+                                <label><input type="radio" name="q4" value="c"> Proteger información y limitar su acceso a personas autorizadas.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>5. ¿Cómo debe actuar un miembro ante un error propio?</strong>
+                                <label><input type="radio" name="q5" value="a" required> Reconocerlo e informar para corregirlo.</label>
+                                <label><input type="radio" name="q5" value="b"> Ocultarlo.</label>
+                                <label><input type="radio" name="q5" value="c"> Culpar a otro miembro.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>6. ¿Qué caracteriza a una comunicación profesional?</strong>
+                                <label><input type="radio" name="q6" value="a" required> La falta de claridad.</label>
+                                <label><input type="radio" name="q6" value="b"> La claridad y el respeto.</label>
+                                <label><input type="radio" name="q6" value="c"> La difusión de rumores.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>7. ¿Qué debe hacerse ante un conflicto entre miembros?</strong>
+                                <label><input type="radio" name="q7" value="a" required> Agravarlo públicamente.</label>
+                                <label><input type="radio" name="q7" value="b"> Ignorar siempre el problema.</label>
+                                <label><input type="radio" name="q7" value="c"> Actuar imparcialmente y seguir los procedimientos establecidos.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>8. ¿Para qué sirve un registro administrativo?</strong>
+                                <label><input type="radio" name="q8" value="a" required> Para conservar información y facilitar su seguimiento.</label>
+                                <label><input type="radio" name="q8" value="b"> Para sustituir todas las comunicaciones.</label>
+                                <label><input type="radio" name="q8" value="c"> Para eliminar responsabilidades.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>9. ¿Qué significa actuar con integridad?</strong>
+                                <label><input type="radio" name="q9" value="a" required> Favorecer a los amigos.</label>
+                                <label><input type="radio" name="q9" value="b"> Actuar con honestidad incluso sin supervisión.</label>
+                                <label><input type="radio" name="q9" value="c"> Evitar asumir responsabilidades.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>10. ¿Qué debes hacer si una tarea supera tus competencias?</strong>
+                                <label><input type="radio" name="q10" value="a" required> Improvisar sin informar.</label>
+                                <label><input type="radio" name="q10" value="b"> Abandonar la tarea.</label>
+                                <label><input type="radio" name="q10" value="c"> Solicitar orientación a una persona autorizada.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>11. ¿Qué representa una evaluación objetiva?</strong>
+                                <label><input type="radio" name="q11" value="a" required> Valorar según criterios y evidencias.</label>
+                                <label><input type="radio" name="q11" value="b"> Valorar según amistades.</label>
+                                <label><input type="radio" name="q11" value="c"> Decidir sin revisar resultados.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>12. ¿Qué debes hacer al detectar información incorrecta en un expediente?</strong>
+                                <label><input type="radio" name="q12" value="a" required> Ignorarla.</label>
+                                <label><input type="radio" name="q12" value="b"> Comunicar el error para su revisión y corrección.</label>
+                                <label><input type="radio" name="q12" value="c"> Eliminar todo el expediente.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>13. ¿Cuál es la finalidad de una formación básica?</strong>
+                                <label><input type="radio" name="q13" value="a" required> Preparar a nuevos miembros para sus responsabilidades.</label>
+                                <label><input type="radio" name="q13" value="b"> Asignar automáticamente un rango alto.</label>
+                                <label><input type="radio" name="q13" value="c"> Evitar futuras evaluaciones.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>14. ¿Qué significa responsabilidad individual?</strong>
+                                <label><input type="radio" name="q14" value="a" required> Delegar todos los errores.</label>
+                                <label><input type="radio" name="q14" value="b"> Actuar sin tener en cuenta las normas.</label>
+                                <label><input type="radio" name="q14" value="c"> Asumir las consecuencias y cumplir las obligaciones.</label>
+                            </div>
+
+                            <div class="question">
+                                <strong>15. ¿Qué debe prevalecer en una decisión administrativa?</strong>
+                                <label><input type="radio" name="q15" value="a" required> La preferencia personal.</label>
+                                <label><input type="radio" name="q15" value="b"> Los criterios establecidos y la información disponible.</label>
+                                <label><input type="radio" name="q15" value="c"> La opinión de los amigos.</label>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- FASE III -->
+
+                    <div class="application-block">
+                        <div class="block-heading">
+                            <span>04</span>
+                            <div>
+                                <h3>Fase III — Evaluación situacional</h3>
+                                <p>5 preguntas · 3 puntos cada una · 15 puntos.</p>
+                            </div>
+                        </div>
+
+                        <div class="question-list">
+
+                            <label class="question">
+                                <strong>1. Descubres que un compañero ha incumplido una normativa interna. ¿Cómo actuarías y qué pasos seguirías?</strong>
+                                <textarea name="situation1" rows="5" required></textarea>
+                            </label>
+
+                            <label class="question">
+                                <strong>2. Un superior te asigna una tarea urgente mientras estás realizando otra responsabilidad. ¿Cómo organizarías la situación?</strong>
+                                <textarea name="situation2" rows="5" required></textarea>
+                            </label>
+
+                            <label class="question">
+                                <strong>3. Dos miembros mantienen un desacuerdo que está afectando al trabajo del departamento. ¿Cómo intervendrías?</strong>
+                                <textarea name="situation3" rows="5" required></textarea>
+                            </label>
+
+                            <label class="question">
+                                <strong>4. Durante una actividad detectas un error administrativo que podría afectar a otros miembros. ¿Qué harías?</strong>
+                                <textarea name="situation4" rows="5" required></textarea>
+                            </label>
+
+                            <label class="question">
+                                <strong>5. Un compañero te pide que compartas información interna a la que no debería tener acceso. ¿Cómo responderías?</strong>
+                                <textarea name="situation5" rows="5" required></textarea>
+                            </label>
+
+                        </div>
+                    </div>
+
+
+                    <div class="declaration-block">
+                        <label>
+                            <input type="checkbox" name="declaration" required>
+                            Confirmo que la información proporcionada es correcta
+                            y que las respuestas son propias.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="primary-button">
+                        Presentar solicitud
+                    </button>
+
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- PROCESO DE INCORPORACIÓN -->
+        <!-- ================================================== -->
+
+        <section id="process-view" class="view">
+            <div class="content-container">
+                <div class="page-introduction">
+                    <span class="section-label">DIVI-64</span>
+                    <h2>Proceso de incorporación</h2>
+                    <p>Etapas oficiales para la integración de nuevos miembros.</p>
+                </div>
+
+                <div class="process-list">
+                    <article class="process-card">
+                        <span>01</span>
+                        <h3>Solicitud de ingreso</h3>
+                        <p>Presentación y evaluación de la candidatura.</p>
+                    </article>
+
+                    <article class="process-card">
+                        <span>02</span>
+                        <h3>Entrevista presencial</h3>
+                        <p>Entrevista individual con un instructor.</p>
+                    </article>
+
+                    <article class="process-card">
+                        <span>03</span>
+                        <h3>Entrenamiento básico</h3>
+                        <p>Programa de formación de 91 días validados.</p>
+                    </article>
+
+                    <article class="process-card">
+                        <span>04</span>
+                        <h3>Graduación</h3>
+                        <p>Finalización y reconocimiento de la formación.</p>
+                    </article>
+
+                    <article class="process-card">
+                        <span>05</span>
+                        <h3>Incorporación oficial</h3>
+                        <p>Alta oficial como integrante de DIVI-64.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- ACCESO DEL PERSONAL -->
+        <!-- ================================================== -->
+
+        <section id="staff-login-view" class="view">
+            <div class="content-container narrow-container">
+                <div class="page-introduction">
+                    <span class="section-label">ÁREA RESTRINGIDA</span>
+                    <h2>Acceso del personal</h2>
+                    <p>Identificación para instructores y administración.</p>
+                </div>
+
+                <form id="staff-login-form" class="standard-panel">
+                    <label>
+                        Nombre de usuario
+                        <input type="text" name="username" required>
+                    </label>
+
+                    <label>
+                        Contraseña
+                        <input type="password" name="password" required>
+                    </label>
+
+                    <button type="submit" class="primary-button">
+                        Iniciar sesión
+                    </button>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- ÁREA DEL ASPIRANTE -->
+        <!-- ================================================== -->
+
+        <section id="candidate-view" class="view">
+            <div class="content-container">
+
+                <div class="page-introduction">
+                    <span class="section-label">ÁREA PERSONAL</span>
+                    <h2>Mi expediente</h2>
+                    <p>Consulta tu progreso y situación en DIVI-64.</p>
+                </div>
+
+                <div id="candidate-profile"></div>
+
+                <div class="dashboard-grid">
+
+                    <article class="dashboard-card">
+                        <h3>Estado de incorporación</h3>
+                        <div id="candidate-status">Pendiente</div>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <h3>Puntos acumulados</h3>
+                        <div id="candidate-points">0</div>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <h3>Días validados</h3>
+                        <div id="candidate-days">0 / 91</div>
+                    </article>
+
+                    <article class="dashboard-card">
+                        <h3>Sesiones completadas</h3>
+                        <div id="candidate-sessions">0</div>
+                    </article>
+
+                </div>
+
+                <div class="standard-panel">
+                    <h3>Progreso del entrenamiento</h3>
+                    <div class="progress-track">
+                        <div id="candidate-progress-bar"></div>
+                    </div>
+                    <p id="candidate-progress-text">0 de 91 días validados</p>
+                </div>
+
+                <div class="standard-panel">
+                    <h3>Historial de sesiones</h3>
+                    <div id="candidate-session-history"></div>
+                </div>
+
+                <div class="standard-panel">
+                    <h3>Historial de puntos y strikes</h3>
+                    <div id="candidate-points-history"></div>
+                </div>
+
+                <div class="standard-panel">
+                    <h3>Mis medallas</h3>
+                    <div id="candidate-medals"></div>
+                </div>
+
+                <div class="standard-panel">
+                    <h3>Evaluación de ingreso</h3>
+                    <div id="candidate-application-result"></div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- PANEL DEL INSTRUCTOR -->
+        <!-- ================================================== -->
+
+        <section id="instructor-view" class="view">
+            <div class="content-container">
+
+                <div class="page-introduction">
+                    <span class="section-label">CENTRO DE INSTRUCCIÓN</span>
+                    <h2>Panel del instructor</h2>
+                    <p>Gestión de aspirantes, formación y evaluaciones.</p>
+                </div>
+
+                <nav class="dashboard-navigation">
+                    <button data-panel="instructor-home">Resumen</button>
+                    <button data-panel="instructor-applications">Solicitudes</button>
+                    <button data-panel="instructor-candidates">Aspirantes</button>
+                    <button data-panel="instructor-training">Entrenamiento</button>
+                    <button data-panel="instructor-points">Puntos y strikes</button>
+                    <button data-panel="instructor-medals">Medallas</button>
+                    <button data-panel="instructor-activity">Mi actividad</button>
+                </nav>
+
+
+                <!-- RESUMEN -->
+
+                <div id="instructor-home" class="dashboard-panel active">
+                    <h3>Resumen general</h3>
+
+                    <div class="dashboard-grid">
+                        <article class="dashboard-card">
+                            <h4>Solicitudes pendientes</h4>
+                            <strong id="pending-applications">0</strong>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h4>Aspirantes asignados</h4>
+                            <strong id="assigned-candidates">0</strong>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h4>Sesiones validadas</h4>
+                            <strong id="validated-sessions">0</strong>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h4>Puntos de actividad</h4>
+                            <strong id="instructor-activity-points">0</strong>
+                        </article>
+                    </div>
+                </div>
+
+
+                <!-- SOLICITUDES -->
+
+                <div id="instructor-applications" class="dashboard-panel">
+                    <h3>Solicitudes recibidas</h3>
+
+                    <div class="filter-bar">
+                        <input type="search" id="application-search"
+                            placeholder="Buscar aspirante...">
+
+                        <select id="application-filter">
+                            <option value="all">Todas las solicitudes</option>
+                            <option value="pending">Pendientes</option>
+                            <option value="approved">Aprobadas</option>
+                            <option value="rejected">Rechazadas</option>
+                        </select>
+                    </div>
+
+                    <div id="applications-list"></div>
+
+                    <div id="application-review" hidden>
+                        <h3>Revisión de solicitud</h3>
+                        <div id="application-answers"></div>
+
+                        <div class="review-section">
+                            <h4>Corrección de Fase I</h4>
+                            <div id="written-grading"></div>
+                        </div>
+
+                        <div class="review-section">
+                            <h4>Resultado de Fase II</h4>
+                            <div id="test-grading"></div>
+                        </div>
+
+                        <div class="review-section">
+                            <h4>Corrección de Fase III</h4>
+                            <div id="situational-grading"></div>
+                        </div>
+
+                        <div id="application-score"></div>
+
+                        <button id="save-application-review"
+                            class="primary-button">
+                            Guardar evaluación
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- ASPIRANTES -->
+
+                <div id="instructor-candidates" class="dashboard-panel">
+                    <h3>Gestión de aspirantes</h3>
+
+                    <input type="search" id="candidate-search"
+                        placeholder="Buscar por nombre o apellidos...">
+
+                    <div id="instructor-candidate-list"></div>
+
+                    <div id="candidate-management" hidden>
+                        <h3>Expediente del aspirante</h3>
+                        <div id="managed-candidate-profile"></div>
+
+                        <button id="create-candidate-account">
+                            Crear cuenta del aspirante
+                        </button>
+
+                        <button id="open-candidate-record">
+                            Abrir expediente completo
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- ENTRENAMIENTO -->
+
+                <div id="instructor-training" class="dashboard-panel">
+                    <h3>Control del entrenamiento básico</h3>
+
+                    <div class="information-panel">
+                        <p>
+                            El entrenamiento requiere 91 días validados.
+                            Cada día se valida individualmente.
+                            Se permiten un máximo de dos sesiones diarias.
+                            Cada sesión concede 5 puntos.
+                        </p>
+                    </div>
+
+                    <div class="form-grid">
+                        <label>
+                            Seleccionar aspirante
+                            <select id="training-candidate">
+                                <option value="">Seleccionar aspirante</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Fecha de la sesión
+                            <input type="date" id="training-date">
+                        </label>
+
+                        <label>
+                            Número de sesión del día
+                            <select id="training-session-number">
+                                <option value="1">Primera sesión</option>
+                                <option value="2">Segunda sesión</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Observaciones
+                            <textarea id="training-observations" rows="3"></textarea>
+                        </label>
+                    </div>
+
+                    <button id="validate-training-session"
+                        class="primary-button">
+                        Validar sesión
+                    </button>
+
+                    <div class="standard-panel">
+                        <h4>Progreso de formación</h4>
+                        <div id="training-progress-list"></div>
+                    </div>
+
+                    <div class="standard-panel">
+                        <h4>Historial de sesiones</h4>
+                        <div id="training-history"></div>
+                    </div>
+                </div>
+
+
+                <!-- PUNTOS Y STRIKES -->
+
+                <div id="instructor-points" class="dashboard-panel">
+                    <h3>Gestión de puntos y strikes</h3>
+
+                    <div class="form-grid">
+                        <label>
+                            Aspirante
+                            <select id="strike-candidate">
+                                <option value="">Seleccionar aspirante</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Penalización
+                            <select id="strike-value">
+                                <option value="1">1 punto</option>
+                                <option value="2">2 puntos</option>
+                                <option value="5">5 puntos</option>
+                                <option value="10">10 puntos</option>
+                            </select>
+                        </label>
+
+                        <label class="full-width">
+                            Observaciones
+                            <textarea id="strike-observations" rows="3"></textarea>
+                        </label>
+                    </div>
+
+                    <button id="issue-strike" class="secondary-button">
+                        Registrar strike
+                    </button>
+
+                    <div id="instructor-strike-history"></div>
+                </div>
+
+
+                <!-- MEDALLAS -->
+
+                <div id="instructor-medals" class="dashboard-panel">
+                    <h3>Concesión de medallas</h3>
+
+                    <label>
+                        Aspirante
+                        <select id="medal-candidate">
+                            <option value="">Seleccionar aspirante</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Medalla
+                        <select id="medal-selection">
+                            <option value="">Seleccionar medalla</option>
+                        </select>
+                    </label>
+
+                    <div id="medal-description"></div>
+
+                    <button id="grant-medal" class="primary-button">
+                        Conceder medalla
+                    </button>
+                </div>
+
+
+                <!-- ACTIVIDAD DEL INSTRUCTOR -->
+
+                <div id="instructor-activity" class="dashboard-panel">
+                    <h3>Mi actividad</h3>
+
+                    <div class="dashboard-grid">
+                        <article class="dashboard-card">
+                            <h4>Puntos de actividad</h4>
+                            <strong id="my-activity-points">0</strong>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h4>Cuota establecida</h4>
+                            <strong id="my-activity-quota">Pendiente</strong>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h4>Sesiones validadas</h4>
+                            <strong id="my-validated-sessions">0</strong>
+                        </article>
+                    </div>
+
+                    <div id="quota-warning"></div>
+                    <div id="my-instructor-history"></div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- PANEL COS -->
+        <!-- ================================================== -->
+
+        <section id="cos-view" class="view">
+            <div class="content-container">
+
+                <div class="page-introduction">
+                    <span class="section-label">ADMINISTRACIÓN SUPERIOR</span>
+                    <h2>Centro de administración</h2>
+                    <p>Administración general del sistema DIVI-64.</p>
+                </div>
+
+                <nav class="dashboard-navigation">
+                    <button data-panel="cos-home">Resumen</button>
+                    <button data-panel="cos-personnel">Personal</button>
+                    <button data-panel="cos-instructors">Instructores</button>
+                    <button data-panel="cos-applications">Solicitudes</button>
+                    <button data-panel="cos-training">Entrenamiento</button>
+                    <button data-panel="cos-points">Puntos y cuotas</button>
+                    <button data-panel="cos-medals">Medallas</button>
+                    <button data-panel="cos-recovery">Credenciales</button>
+                    <button data-panel="cos-history">Historial</button>
+                </nav>
+
+
+                <!-- RESUMEN COS -->
+
+                <div id="cos-home" class="dashboard-panel active">
+                    <h3>Resumen institucional</h3>
+
+                    <div class="dashboard-grid">
+                        <article class="dashboard-card">
+                            <h4>Total de aspirantes</h4>
+                            <strong id="total-candidates">0</strong>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h4>Instructores activos</h4>
+                            <strong id="total-instructors">0</strong>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h4>Solicitudes pendientes</h4>
+                            <strong id="cos-pending-applications">0</strong>
+                        </article>
+
+                        <article class="dashboard-card">
+                            <h4>Miembros incorporados</h4>
+                            <strong id="total-members">0</strong>
+                        </article>
+                    </div>
+
+                    <div class="standard-panel">
+                        <h3>Actividad reciente</h3>
+                        <div id="cos-recent-activity"></div>
+                    </div>
+                </div>
+
+
+                <!-- PERSONAL -->
+
+                <div id="cos-personnel" class="dashboard-panel">
+                    <h3>Gestión de personal</h3>
+
+                    <input type="search" id="cos-personnel-search"
+                        placeholder="Buscar por nombre o apellidos...">
+
+                    <div id="cos-personnel-list"></div>
+
+                    <div id="cos-personnel-record" hidden>
+                        <h3>Expediente seleccionado</h3>
+                        <div id="cos-personnel-details"></div>
+
+                        <button id="cos-adjust-points">Ajustar puntos</button>
+                        <button id="cos-cancel-validation">Anular validación</button>
+                        <button id="cos-change-status">Modificar estado</button>
+                    </div>
+                </div>
+
+
+                <!-- INSTRUCTORES -->
+
+                <div id="cos-instructors" class="dashboard-panel">
+                    <h3>Administración de instructores</h3>
+
+                    <div class="standard-panel">
+                        <h4>Crear cuenta de instructor</h4>
+
+                        <form id="create-instructor-form">
+                            <label>
+                                Nombre
+                                <input type="text" name="firstName" required>
+                            </label>
+
+                            <label>
+                                Apellidos
+                                <input type="text" name="lastName" required>
+                            </label>
+
+                            <label>
+                                Nombre de usuario
+                                <input type="text" name="username" required>
+                            </label>
+
+                            <label>
+                                Contraseña inicial
+                                <input type="password" name="password" required>
+                            </label>
+
+                            <label>
+                                Rango
+                                <select name="rank" required>
+                                    <option value="Instructor">Instructor</option>
+                                    <option value="Instructor sénior">Instructor sénior</option>
+                                    <option value="Instructor jefe">Instructor jefe</option>
+                                </select>
+                            </label>
+
+                            <button type="submit" class="primary-button">
+                                Crear instructor
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="standard-panel">
+                        <h4>Personal de instrucción</h4>
+                        <div id="cos-instructor-list"></div>
+                    </div>
+                </div>
+
+
+                <!-- SOLICITUDES -->
+
+                <div id="cos-applications" class="dashboard-panel">
+                    <h3>Supervisión de solicitudes</h3>
+                    <div id="cos-application-list"></div>
+                </div>
+
+
+                <!-- ENTRENAMIENTO -->
+
+                <div id="cos-training" class="dashboard-panel">
+                    <h3>Supervisión del entrenamiento</h3>
+
+                    <div class="information-panel">
+                        <p>
+                            Duración requerida: 91 días validados.
+                            Cada día cuenta una sola vez, aunque se completen
+                            dos sesiones. Cada sesión suma 5 puntos.
+                        </p>
+                    </div>
+
+                    <div id="cos-training-overview"></div>
+                    <div id="cos-training-records"></div>
+                </div>
+
+
+                <!-- PUNTOS Y CUOTAS -->
+
+                <div id="cos-points" class="dashboard-panel">
+                    <h3>Administración de puntos y cuotas</h3>
+
+                    <div class="standard-panel">
+                        <h4>Configurar cuota de actividad</h4>
+
+                        <label>
+                            Cuota de puntos
+                            <input type="number" id="quota-amount" min="0">
+                        </label>
+
+                        <label>
+                            Periodo de cuota
+                            <select id="quota-period">
+                                <option value="weekly">Semanal</option>
+                                <option value="monthly">Mensual</option>
+                            </select>
+                        </label>
+
+                        <button id="save-quota" class="primary-button">
+                            Guardar cuota
+                        </button>
+                    </div>
+
+                    <div class="standard-panel">
+                        <h4>Control de actividad</h4>
+                        <div id="cos-quota-overview"></div>
+                    </div>
+
+                    <div class="standard-panel">
+                        <h4>Historial de puntos</h4>
+                        <div id="cos-points-overview"></div>
+                    </div>
+                </div>
+
+
+                <!-- MEDALLAS -->
+
+                <div id="cos-medals" class="dashboard-panel">
+                    <h3>Administración de medallas</h3>
+
+                    <div id="cos-medal-catalogue"></div>
+
+                    <div class="standard-panel">
+                        <h4>Concesiones registradas</h4>
+                        <div id="cos-medal-history"></div>
+                    </div>
+                </div>
+
+
+                <!-- RECUPERACIÓN DE CREDENCIALES -->
+
+                <div id="cos-recovery" class="dashboard-panel">
+                    <h3>Recuperación de credenciales</h3>
+
+                    <div class="information-panel">
+                        <p>
+                            Esta función está reservada exclusivamente
+                            al COS. Se requiere verificar la contraseña
+                            del COS antes de modificar las credenciales
+                            de otra cuenta.
+                        </p>
+                    </div>
+
+                    <form id="credential-recovery-form">
+                        <label>
+                            Contraseña del COS
+                            <input type="password" name="cosPassword" required>
+                        </label>
+
+                        <label>
+                            Usuario de la cuenta afectada
+                            <input type="text" name="targetUsername" required>
+                        </label>
+
+                        <button type="submit" class="primary-button">
+                            Verificar identidad
+                        </button>
+                    </form>
+
+                    <div id="recovery-account-panel" hidden>
+                        <h4>Restablecer contraseña</h4>
+
+                        <label>
+                            Nueva contraseña
+                            <input type="password" id="recovery-new-password"
+                                required>
+                        </label>
+
+                        <label>
+                            Confirmar contraseña
+                            <input type="password" id="recovery-confirm-password"
+                                required>
+                        </label>
+
+                        <button id="confirm-password-reset"
+                            class="primary-button">
+                            Confirmar restablecimiento
+                        </button>
+                    </div>
+
+                    <div id="recovery-history"></div>
+                </div>
+
+
+                <!-- HISTORIAL -->
+
+                <div id="cos-history" class="dashboard-panel">
+                    <h3>Registro de actividad administrativa</h3>
+
+                    <div class="filter-bar">
+                        <input type="search" id="history-search"
+                            placeholder="Buscar en el historial...">
+
+                        <select id="history-filter">
+                            <option value="all">Todas las acciones</option>
+                            <option value="accounts">Cuentas</option>
+                            <option value="training">Entrenamiento</option>
+                            <option value="points">Puntos y strikes</option>
+                            <option value="medals">Medallas</option>
+                            <option value="recovery">Credenciales</option>
+                        </select>
+                    </div>
+
+                    <div id="cos-history-list"></div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- ENTREVISTA Y GRADUACIÓN -->
+        <!-- ================================================== -->
+
+        <section id="graduation-view" class="view">
+            <div class="content-container">
+                <div class="page-introduction">
+                    <span class="section-label">FORMACIÓN</span>
+                    <h2>Graduación</h2>
+                    <p>Registro de finalización del entrenamiento básico.</p>
+                </div>
+
+                <div class="standard-panel">
+                    <h3>Expedientes pendientes de graduación</h3>
+                    <div id="graduation-pending-list"></div>
+                </div>
+
+                <div class="standard-panel">
+                    <h3>Graduaciones registradas</h3>
+                    <div id="graduation-history"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================================================== -->
+        <!-- INCORPORACIÓN OFICIAL -->
+        <!-- ================================================== -->
+
+        <section id="incorporation-view" class="view">
+            <div class="content-container">
+                <div class="page-introduction">
+                    <span class="section-label">PERSONAL</span>
+                    <h2>Incorporación oficial</h2>
+                    <p>Registro de nuevos integrantes de DIVI-64.</p>
+                </div>
+
+                <div id="incorporation-list"></div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div>
+                <h2>DIVI-64</h2>
+                <p>Sistema de Reclutamiento e Integración de Personal</p>
+            </div>
+
+            <div>
+                <span>División de Personal</span>
+                <span>© 2026 DIVI-64</span>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>Todos los derechos reservados.</span>
+        </div>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
